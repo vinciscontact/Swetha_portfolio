@@ -28,11 +28,12 @@
 html{scroll-behavior:auto}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
+html{overflow-x:hidden;overflow-x:clip}
 body{
   font-family:var(--font-body);
   background:var(--royal-deep);
   color:var(--text);
-  overflow-x:hidden;
+  overflow-x:hidden;overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 ::selection{background:var(--cyan);color:var(--ink)}
@@ -165,7 +166,7 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
   font-size:.78rem;letter-spacing:.1em;padding:.5rem 1rem;border-radius:99px;
   border:1px solid var(--glass-brd);background:var(--glass);color:var(--text-dim);
 }
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.8rem}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:2.8rem}
 .b-card{
   border:1px solid var(--glass-brd);border-radius:22px;padding:1.7rem 1.6rem;
   background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
@@ -187,11 +188,11 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
 .stat-lbl{margin-top:.55rem;font-size:.8rem;letter-spacing:.04em;color:var(--text-dim);line-height:1.45}
 .about-langs{display:flex;gap:.6rem;flex-wrap:wrap}
 @media(max-width:1000px){
-  .bento{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .b-intro{grid-row:auto}
 }
 @media(max-width:560px){
-  .bento{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .b-intro,.b-wide{grid-column:span 2}
   .b-card{padding:1.3rem 1.2rem}
 }
@@ -232,7 +233,7 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
 
 /* ---------- projects ---------- */
 #projects{background:linear-gradient(to bottom,var(--royal-deep),var(--ink))}
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2rem);margin-top:3rem}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,2rem);margin-top:3rem}
 .proj-card{
   position:relative;border-radius:24px;overflow:hidden;
   border:1px solid var(--glass-brd);
@@ -252,7 +253,7 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
 .proj-desc{color:var(--text-dim);line-height:1.65;font-size:.92rem;margin-bottom:1.1rem}
 .proj-tags{display:flex;gap:.5rem;flex-wrap:wrap}
 .proj-tags .chip{font-size:.7rem;padding:.35rem .8rem}
-@media(max-width:860px){.proj-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.proj-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* — visual 1: Tamil token stream — */
 .v-tokens{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding:1.4rem;font-family:var(--font-body)}
@@ -344,7 +345,7 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
 
 /* ---------- certs ---------- */
 #certs{background:linear-gradient(to bottom,var(--ink),var(--royal-deep))}
-.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:3rem}
 .cert{
   padding:1.8rem 1.6rem;border-radius:20px;border:1px solid var(--glass-brd);
   background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
@@ -381,7 +382,7 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
 
 /* ---------- playground ---------- */
 #playground{background:linear-gradient(to bottom,var(--ink),var(--royal-deep))}
-.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.play-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:3rem}
 .play-card{
   border:1px solid var(--glass-brd);border-radius:22px;padding:clamp(1.4rem,3vw,2rem);
   background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
@@ -417,7 +418,7 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
   background:rgba(4,8,36,.55);padding:1rem 1.2rem;font-size:.92rem;line-height:1.75;color:#cfe6ff;
 }
 .gen-output .cur{display:inline-block;width:8px;height:1em;background:var(--cyan);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
-@media(max-width:860px){.play-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.play-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- chat widget ---------- */
 .chat-fab{
@@ -499,8 +500,10 @@ section{position:relative;padding:clamp(5rem,12vh,9rem) clamp(1.2rem,4vw,3rem)}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:480px){
-  .nav-cta{padding:.5rem .85rem;font-size:.68rem}
+@media(max-width:560px){
+  .nav-hire{display:none}
+  .nav-logo{font-size:.92rem}
+  .nav-cta{padding:.5rem .8rem;font-size:.64rem;letter-spacing:.1em}
   .chat-fab{padding:.8rem 1.1rem;font-size:.78rem}
 }
 
@@ -528,7 +531,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
   </ul>
   <div style="display:flex;gap:.55rem;align-items:center">
     <button class="nav-cta" id="recBtn" type="button" style="cursor:pointer">⚡ Recruiter Mode</button>
-    <a class="nav-cta" href="#contact">Hire Me</a>
+    <a class="nav-cta nav-hire" href="#contact">Hire Me</a>
   </div>
 </nav>
 
